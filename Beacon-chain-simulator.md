@@ -21,7 +21,6 @@ There is a set of immutable simulation parameters:
 ### Peer groups
 - **validator** - a flag indicating whether this is a validator group or chain observers that passively imports the chain.
 - **count** - number of peers in the group.
-- **blsPrivateKey** - sets the specific validator key. `count` should be equal to `1` if this option is not `null`. `null` means the personal keypair will generated for each peer in this group
 - **systemTimeShift** - system clock shift for this peer(s) in milliseconds.
 - **wireInboundDelay** - network lag of inbound messages for this peer(s) in milliseconds.
 - **wireOutboundDelay** - network lag of outbound messages for this peer(s) in milliseconds.
