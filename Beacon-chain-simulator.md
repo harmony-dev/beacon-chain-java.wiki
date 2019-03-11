@@ -103,7 +103,7 @@ genesis-time: 600
 18:40:23.699 #  INFO  - Slot 3, committee: [ShardCommittee[3: [35]]], blocks: 1, attestations: 1, peers states differ:  e1df0cc2: 1 peers, 87e0fbee: 65 peers
 ```
 
-For more info about plan parameters, check [Configurable parameters](#configurable-parameters) section.
+For overview of plan parameters, check [Configurable parameters](#configurable-parameters) section.
 
 ### More output
 To see more detailed output use `--loglevel` option:
