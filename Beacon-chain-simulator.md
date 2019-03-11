@@ -93,3 +93,14 @@ genesis-time: 600
 18:40:06.414 #  INFO  - Slot 2, committee: [ShardCommittee[2: [17]]], blocks: 1, attestations: 1, peers states differ:  52182f4c: 1 peers, 27062150: 65 peers
 18:40:23.699 #  INFO  - Slot 3, committee: [ShardCommittee[3: [35]]], blocks: 1, attestations: 1, peers states differ:  e1df0cc2: 1 peers, 87e0fbee: 65 peers
 ```
+
+### More logs
+To see more detailed output use `--loglevel` option:
+```bash
+./simulator run --loglevel=debug plan.yml
+```
+Or even:
+```bash
+./simulator run --loglevel=all plan.yml
+```
+Detailed output produced by the simulation can be, also, found in a `./logs` directory.
