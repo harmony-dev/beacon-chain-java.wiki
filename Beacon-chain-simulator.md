@@ -135,3 +135,6 @@ And pass this file as a parameter to a simulator:
 ```bash
 ./simulator run --spec=spec.yml plan.yml
 ```
+
+### Network simulation
+_TBD_
