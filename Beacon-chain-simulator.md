@@ -26,3 +26,24 @@ There is a set of immutable simulation parameters:
 - **wireInboundDelay** - network lag of inbound messages for this peer(s) in milliseconds.
 - **wireOutboundDelay** - network lag of outbound messages for this peer(s) in milliseconds.
 
+## Installation guide
+
+### Prerequisites
+To run a simulator you need to install Java 8 or later. There are many guidelines in Internet, even the [official one](https://java.com/en/download/help/download_options.xml), from Oracle.
+
+### Build from sources
+Clone the repo and execute build command:
+```bash
+git clone https://github.com/harmony-dev/beacon-chain-java.git
+cd beacon-chain-java
+./gradlew clean build -x test
+```
+Unpack the distribution:
+```bash
+unzip start/cli/build/distributions/cli-0.1.0.zip
+```
+Use default setup to check it out:
+```bash
+cd cli-0.1.0/bin
+./simulator run default
+```
