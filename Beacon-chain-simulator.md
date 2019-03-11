@@ -6,7 +6,7 @@ There is a number of parameters affecting beacon chain runtime. Some of them are
 ### Built-in parameters
 There is a set of immutable simulation parameters:
 - **time** - beacon chain time is driven by a routine called `ControlledSchedulers` which method `addTime` adds a slot to overall system time and processes all the events that correspond to this time slot; during simulation `addTime` is triggered by infinite loop adding _1 millisecond_ in each iteration.
-- **thread model** - all the system (including all peers asynchronous tasks) runs on a single `main` thread. This makes the simulator runs deterministic (with fixed random **seed**) and helps reproducing the same behaviour across different runs.
+- **thread model** - all the system (including all peers asynchronous tasks) runs on a single `main` thread. This makes the simulator runs deterministic (alongside with fixed random **seed**) and preserves same behaviour across different runs.
 - **network** - there is a special storage in memory that aids network simulation; attestations and blocks are simply propagated to all peers in the "network".
 - **database** - simulator doesn't store anything on disk, each time it starts with clean in-memory database.
 - **eth1 chain** - simulator starts with a set of initial validators defined by user, validator registration is not handled by simulation.
@@ -22,8 +22,8 @@ There is a set of immutable simulation parameters:
 - **validator** - a flag indicating whether this is a validator group or chain observers that passively imports the chain.
 - **count** - number of peers in the group.
 - **blsPrivateKey** - sets the specific validator key. `count` should be equal to `1` if this option is not `null`. `null` means the personal keypair will generated for each peer in this group
-- **systemTimeShift** - emulates system clock shift for this peer(s)
-- **wireInboundDelay** - emulates network lag of inbound messages for this peer(s)
-- **wireOutboundDelay** - emulates network lag of outbound messages for this peer(s)
+- **systemTimeShift** - system clock shift for this peer(s) in milliseconds.
+- **wireInboundDelay** - network lag of inbound messages for this peer(s) in milliseconds.
+- **wireOutboundDelay** - network lag of outbound messages for this peer(s) in milliseconds.
 
-This parameter list is going to be extended in the future versions to simulate network issues and dishonest validator actions.
+This parameter list is going to be extended in the future versions.
