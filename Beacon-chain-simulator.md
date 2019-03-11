@@ -15,6 +15,7 @@ There is a set of immutable simulation parameters:
 - **genesis-time** - sets Genesis time in seconds using Unix timestamp notation.
 - **seed** - an integer number that will be used as a seed to generate credentials of initial validator set, if not specified random value will be used; setting this parameter preserves validator credentials between simulations.
 - **bls-verify** - whether BLS verification is enabled during simulation or not, _false_ by default; this flag doesn't affect BLS signature creation, it only skips its verification part allowing simulation to run faster.
+- **beacon chain parameters** - values of beacon chain constants defined by the spec could be overridden.
 - **peers** - describes groups of peers with different behavior that are participating in simulation.
 
 ### Peer groups
