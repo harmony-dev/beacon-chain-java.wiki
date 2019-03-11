@@ -137,4 +137,5 @@ And pass this file as a parameter to a simulator:
 ```
 
 ### Network simulation
-In the current implementation the simulation of the network is pretty simple and straightforward, there are just 2 'messages': `newBlock` and `newAttestation` which are immediately propagated from the sender to other 'peers'. With a single-threaded model this gives absolutely deterministic simulated network behavior.
+In the current implementation the simulation of the network is pretty simple and straightforward. 
+There are just 2 'messages': `newBlock` and `newAttestation` which are immediately propagated from the sender to other 'peers'. In conjunction with the single-threaded model this gives absolutely deterministic simulated network behavior.
