@@ -7,6 +7,7 @@ A simulator is a tool that runs a standalone beacon chain instance with a number
 - [Installation guide](#installation-guide)
 - [Run simulation](#run-simulation)
 - [Overriding spec constants](#overriding-spec-constants)
+- [Network Simulation](#network-simulation)
 
 ## Parameters
 There is a number of parameters affecting beacon chain runtime. Some of them are hard coded in the simulator, but valuable consensus parameters are configurable by the user.
