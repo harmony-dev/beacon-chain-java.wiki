@@ -104,3 +104,34 @@ Or even:
 ./simulator run --loglevel=all plan.yml
 ```
 Detailed output produced by the simulation can be, also, found in a `./logs` directory.
+
+### Overriding spec constants
+Beacon chain constants defined by the spec can be printed with the command:
+```bash
+./simulator spec
+```
+The output of this command, also, illustrates the format for a file with spec overrides. To override some of those values create a `spec.yml` file:
+```yaml
+specConstants:
+  initialValues:
+    GENESIS_SLOT: 1000000
+  miscParameters:
+    SHARD_COUNT: 4
+    TARGET_COMMITTEE_SIZE: 2
+  timeParameters:
+    SECONDS_PER_SLOT: 10
+    MIN_ATTESTATION_INCLUSION_DELAY: 1
+    SLOTS_PER_EPOCH: 4
+
+  honestValidatorParameters:
+    ETH1_FOLLOW_DISTANCE: 1
+  stateListLengths:
+    LATEST_BLOCK_ROOTS_LENGTH: 64
+    LATEST_RANDAO_MIXES_LENGTH: 64
+    LATEST_ACTIVE_INDEX_ROOTS_LENGTH: 64
+    LATEST_SLASHED_EXIT_LENGTH: 64
+```
+And pass this file as a parameter to a simulator:
+```bash
+./simulator run --spec=spec.yml plan.yml
+```
