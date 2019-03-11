@@ -48,11 +48,11 @@ cd beacon-chain-java
 ```
 Unpack the distribution:
 ```bash
-unzip start/cli/build/distributions/cli-0.1.0.zip
+unzip start/simulator/build/distributions/simulator-0.1.0.zip
 ```
 Use default setup to check it out:
 ```bash
-cd cli-0.1.0/bin
+cd simulator-0.1.0/bin
 ./simulator run default
 ```
 
