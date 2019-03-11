@@ -1,7 +1,15 @@
-A simulator is a tool that runs a standalone beacon chain instance with a number of assumptions and limitations. The main goal of simulator is to try beacon chain consensus algorithms executing in different circumstances like with a 100% honest validator set and some bad actors in it, network drops and delays. The other goal is to measure performance, check out bottlenecks and look for ways of design improvement and optimizations.
+A simulator is a tool that runs a standalone beacon chain instance with a number of assumptions and limitations. The main goal of simulator is to try beacon chain consensus algorithms execution in different circumstances, say, with 100% honest validator set and some bad actors in it, network drops and delays. The other goal is to measure performance, check out bottlenecks and discover new ways of design improvement and optimizations.
+
+## Contents
+- [Parameters](#parameters)
+  - [Built-in parameters](#built-in-parameters)
+  - [Configurable parameters](#configurable-parameters)
+- [Installation guide](#installation-guide)
+- [Run simulation](#run-simulation)
+- [Overriding spec constants](#overriding-spec-constants)
 
 ## Parameters
-There is a number of parameters affecting beacon chain runtime. Some of them are hard coded in the simulator but valuable consensus parameters are configurable by the user.
+There is a number of parameters affecting beacon chain runtime. Some of them are hard coded in the simulator, but valuable consensus parameters are configurable by the user.
 
 ### Built-in parameters
 There is a set of immutable simulation parameters:
@@ -13,13 +21,13 @@ There is a set of immutable simulation parameters:
 
 ### Configurable parameters
 - **genesis-time** - sets Genesis time in seconds using Unix timestamp notation.
-- **seed** - an integer number that will be used as a seed to generate credentials of initial validator set, if not specified random value will be used; setting this parameter preserves validator credentials between simulations. Taking into account the single-threaded model different runs with same `seed` should be absolutely identical.
-- **bls-verify** - whether BLS verification is enabled during simulation or not, _disabled_ by default; this flag doesn't affect BLS signature creation, it only skips its verification part allowing simulation to run faster.
+- **seed** - an integer number that will be used as a seed to generate credentials of initial validator set, setting this parameter preserves validator credentials between simulations. Taking into account the single-threaded model different runs with same `seed` should be absolutely identical. If it's not specified, random value will be used.
+- **bls-verify** - whether BLS verification is enabled during simulation or not, _disabled_ by default; this flag doesn't affect BLS signature creation, skipping only verification part and making simulation run faster.
 - **beacon chain parameters** - values of beacon chain constants defined by the spec could be overridden.
-- **peers** - describes groups of peers with different behavior that are participating in simulation.
+- **peers** - describes groups of peers with different behavior, participants of the simulation.
 
 ### Peer groups
-- **validator** - a flag indicating whether this is a validator group or chain observers that passively imports the chain.
+- **validator** - a flag indicating whether it's a validator group or passive chain observers.
 - **count** - number of peers in the group.
 - **systemTimeShift** - system clock shift for this peer(s) in milliseconds.
 - **wireInboundDelay** - network lag of inbound messages for this peer(s) in milliseconds.
@@ -94,6 +102,8 @@ genesis-time: 600
 18:40:23.699 #  INFO  - Slot 3, committee: [ShardCommittee[3: [35]]], blocks: 1, attestations: 1, peers states differ:  e1df0cc2: 1 peers, 87e0fbee: 65 peers
 ```
 
+For more info about plan parameters, check [Configurable parameters](#configurable-parameters) section.
+
 ### More output
 To see more detailed output use `--loglevel` option:
 ```bash
@@ -137,5 +147,4 @@ And pass this file as a parameter to a simulator:
 ```
 
 ### Network simulation
-In the current implementation the simulation of the network is pretty simple and straightforward. 
-There are just 2 'messages': `newBlock` and `newAttestation` which are immediately propagated from the sender to other 'peers'. In conjunction with the single-threaded model this gives absolutely deterministic simulated network behavior.
+In the current implementation the simulation of the network is pretty simple and straightforward, there are just 2 'messages': `newBlock` and `newAttestation` which are immediately propagated from the sender to other 'peers'. With a single-threaded model this gives absolutely deterministic simulated network behavior.
