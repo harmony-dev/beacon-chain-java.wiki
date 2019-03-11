@@ -26,4 +26,3 @@ There is a set of immutable simulation parameters:
 - **wireInboundDelay** - network lag of inbound messages for this peer(s) in milliseconds.
 - **wireOutboundDelay** - network lag of outbound messages for this peer(s) in milliseconds.
 
-This parameter list is going to be extended in the future versions.
