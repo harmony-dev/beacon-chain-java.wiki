@@ -47,3 +47,50 @@ Use default setup to check it out:
 cd cli-0.1.0/bin
 ./simulator run default
 ```
+
+## Run simulation
+
+To run simulation with simple plan create `plan.yml` file:
+```yml
+genesis-time: 600
+peers:
+  - count: 64
+    validator: true
+```
+
+Then execute following command to start simulation:
+```bash
+./simulator run plan.yml
+```
+Do not wait too long, just cancel that run cause it's gonna take a while before something shows up in the output.
+
+Disable BLS verification and set random seed:
+```yml
+genesis-time: 600
+bls-verify: false
+seed: 1
+peers:
+  - count: 64
+    validator: true
+```
+Re-run the command, the output should be similar to:
+```bash
+./simulator run plan.yml 
+18:39:23.135 #  INFO  - Simulation parameters:
+---
+peers:
+- count: 64
+  validator: true
+seed: 1
+bls-verify: false
+genesis-time: 600
+
+18:39:24.485 #  INFO  - Creating validators...
+[DEBUG] (main) Using Console logging
+18:39:35.747 #  INFO  - Validators created
+18:39:35.926 #  INFO  - Creating observer peer...
+18:39:36.089 #  INFO  - Time starts running ...
+18:39:50.922 #  INFO  - Slot 1, committee: [ShardCommittee[1: [16]]], blocks: 2, attestations: 2, peers states differ:  5bee3827: 1 peers, 00000000: 1 peers, 5214b336: 65 peers
+18:40:06.414 #  INFO  - Slot 2, committee: [ShardCommittee[2: [17]]], blocks: 1, attestations: 1, peers states differ:  52182f4c: 1 peers, 27062150: 65 peers
+18:40:23.699 #  INFO  - Slot 3, committee: [ShardCommittee[3: [35]]], blocks: 1, attestations: 1, peers states differ:  e1df0cc2: 1 peers, 87e0fbee: 65 peers
+```
