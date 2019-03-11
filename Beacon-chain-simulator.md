@@ -137,4 +137,4 @@ And pass this file as a parameter to a simulator:
 ```
 
 ### Network simulation
-TBD
+In the current implementation the simulation of the network is pretty simple and straightforward, there are just 2 'messages': `newBlock` and `newAttestation` which are immediately propagated from the sender to other 'peers'. With a single-threaded model this gives absolutely deterministic simulated network behavior.
