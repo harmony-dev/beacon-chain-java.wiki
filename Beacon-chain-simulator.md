@@ -94,7 +94,7 @@ genesis-time: 600
 18:40:23.699 #  INFO  - Slot 3, committee: [ShardCommittee[3: [35]]], blocks: 1, attestations: 1, peers states differ:  e1df0cc2: 1 peers, 87e0fbee: 65 peers
 ```
 
-### More logs
+### More output
 To see more detailed output use `--loglevel` option:
 ```bash
 ./simulator run --loglevel=debug plan.yml
@@ -137,4 +137,4 @@ And pass this file as a parameter to a simulator:
 ```
 
 ### Network simulation
-_TBD_
+TBD
