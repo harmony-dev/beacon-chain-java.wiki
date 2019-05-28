@@ -8,7 +8,7 @@ To run a node you need to install Java 8 or later. There are many guidelines in 
 ### Build from sources
 Clone the repo and execute build command:
 ```bash
-git clone --v0.2.0 https://github.com/harmony-dev/beacon-chain-java.git
+git clone --branch v0.2.0 https://github.com/harmony-dev/beacon-chain-java.git
 cd beacon-chain-java
 ./gradlew clean build -x test
 ```
