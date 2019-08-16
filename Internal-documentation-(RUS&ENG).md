@@ -1,5 +1,6 @@
 ## Testing
 * [Testing](https://hackmd.io/7j8rIzGcTmeiblvAIZDFng)
+* [Test Coverage and Test Generation](https://hackmd.io/SqfMCCS-QbCh21cLxjvukQ?view)
 
 ## Research documents
 ### Attestation/block propagation
