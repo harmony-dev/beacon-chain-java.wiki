@@ -18,7 +18,7 @@ gradlew publishToMavenLocal
 
 ### Build from sources
 
-**Note** Currently, all work is done in [interop](https://github.com/harmony-dev/beacon-chain-java/tree/interop) branch.
+**Note:** Currently, all work is performed in the [interop](https://github.com/harmony-dev/beacon-chain-java/tree/interop) branch.
 
 Clone the repo (interop branch) and execute build command:
 ```bash
