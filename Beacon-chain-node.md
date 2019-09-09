@@ -18,11 +18,11 @@ gradlew publishToMavenLocal
 
 ### Build from sources
 
-**Note** At the moment of writing, the libp2p-integration code is in [feature/libp2p-integration](https://github.com/harmony-dev/beacon-chain-java/tree/feature/libp2p-integration) branch. Which is to be changed soon to [interop](https://github.com/harmony-dev/beacon-chain-java/tree/interop).
+**Note** Currently, all work is done in [interop](https://github.com/harmony-dev/beacon-chain-java/tree/interop) branch.
 
-Clone the repo (feature/libp2p-integration branch) and execute build command:
+Clone the repo (interop branch) and execute build command:
 ```bash
-git clone --branch feature/libp2p-integration https://github.com/harmony-dev/beacon-chain-java.git
+git clone --branch interop https://github.com/harmony-dev/beacon-chain-java.git
 cd beacon-chain-java
 ./gradlew clean build -x test
 ```
