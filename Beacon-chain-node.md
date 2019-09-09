@@ -118,6 +118,9 @@ Let's add another nodes with `8` next validators and connect them:
 ```bash
 ./node --name=v-02 --db-prefix=db2 --validators=8-15 --connect=/ip4/127.0.0.1/tcp/40001:11111111111111111111111111111111111111111111111111111111111111111111 default
 ```
+
+Note that in order to run commands in the same directory, one has to specify different --db-prefix values. This is because nodes stores data in a database in the current directory. So, to avoid conflicts, different DB directories should be used, which can be accomplished by specifying different db prefixes with the --db-prefix option.
+
 Check out logs:
 ```
 #V-01:
