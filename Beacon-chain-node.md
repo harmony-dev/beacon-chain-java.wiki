@@ -178,7 +178,10 @@ Alternatively, the constants configuration can be specified via the node config 
 
 ### Distribution of validators across nodes
 
-To specify some subset of validators to be run on the given node, use `--validators` option, e.g. `--validators=0..7` or `--validators=0,1,2,3,4-7`.
+To specify some subset of validators to be run on the given node, use `--validators` option, e.g. `--validators=0..7` or `--validators=0,1,2,3,4-7`. For example,
+```bash
+./node default --genesis-time='2019-09-09 11:10' --initial-deposit-count=32 --validators=0,1,2,3,4-7
+```
 
 ## Config parameters
 ```yaml
