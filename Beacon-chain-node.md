@@ -38,14 +38,13 @@ cd node-0.2.0/bin
 
 ## Command line options
 ```
-./node --help
-Usage: node [-hV] [--force-db-clean] [--db-prefix=db-prefix]
+./node --helpUsage: node [-hV] [--force-db-clean] [--db-prefix=db-prefix]
             [--genesis-time=time] [--initial-state=initial-state]
             [--listen=port] [--loglevel=level]
             [--metrics-endpoint=matrics-endpoint] [--name=node-name]
             [--spec-constants=spec-constants] [--start-mode=start-mode]
-            [--connect=URL[,URL...]]... [--validators=key[,key...]]... config.
-            yml
+            [--validator-count=initial-deposit-count] [--connect=URL[,
+            URL...]]... [--validators=key[,key...]]... config.yml
 Beacon chain node
       config.yml            A path to a file containing node config in YAML format.
                             Use 'default' to run a node with default setup.
@@ -96,6 +95,9 @@ Beacon chain node
                               specified,
                                         and to initial, if an initial-state is
                               specified.
+      --validator-count, --initial-deposit-count=initial-deposit-count
+                            Specifies amount of initial deposits when constructing a
+                              genesis state.
       --validators=key[,key...]
                             Validator registry. Entry is either:
                               private key in a hex format prepended with '0x'
@@ -141,6 +143,30 @@ Check out logs:
 13:35:20.177 #  INFO  - new block inserted: Block[058d8cbc <~ 6e0b59f7, @slot 212, state=5a5d2c2a, randao=c000...0000, Eth1Data{depositRoot=4d60649a, depositCount=16, block=42424242}, sig=c000...0000, atts: [epoch=52/3/6e0b59f7/1+2]] in 0,053s
 13:35:20.177 #v-02  INFO  - Switch sync to mode Short
 ```
+## Interop scenarios
+
+The default configuration is aligned with the interop [mocked start](https://github.com/ethereum/eth2.0-pm/tree/master/interop/mocked_start) document.
+
+### Quick start genesis (validator count and genesis time specified)
+
+Both genesis_time and validator_count can be specified via CLI options.
+* --initial-deposit-count, e.g. --initial-deposit-count=32 (or one can use an alias --validator-count alternatively)
+* --genesis-time, e.g. --genesis-time='2019-09-09 11:20' or --genesis-time='11:20'
+
+Or via YAML config file.
+* config.validator.contract.keys[0].count for validator_count
+* config.validator.contract.genesisTime for genesis_time
+See Config parameters section below also.
+
+### Start from a specified state
+
+Node can be configured to start from a specified state file (in SSZ format) with `--initial-state state_file.ssz` option.
+Note that one also should specify appropriate beacon chain specification constants to be able to load the file successfully. This can be done with `--spec-constants config.yaml` option. See the section below also.
+
+### Specify a common configuration of constants
+
+Use `--spec-constants config.yaml` option to specify a common configuration of constants, e.g. `--spec-constants mainnet.yaml` or `--spec-constants minimal.yaml`.
+Alternatively, the constants configuration can be specified via the node config file, but it's more tedious, because it does not support flat format, as used in common presets.
 
 ## Config parameters
 ```yaml
