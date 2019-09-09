@@ -184,6 +184,8 @@ To specify some subset of validators to be run on the given node, use `--validat
 ```
 
 ## Config parameters
+
+Sample YAML node config file.
 ```yaml
 config:
   db: db
@@ -195,17 +197,25 @@ config:
 
   validator:
     contract: !emulator
+      # balance: 32
+      # genesisTime: 2019-09-09 12:00:00
       keys:
         - !interop
-          count: 16
+          count: 32
       interopCredentials: true
+      # eth1_block_hash value is used according to mocked start spec by default
       # eth1BlockHash: 0x4242424242424242424242424242424242424242424242424242424242424242
+# One can speciy a subset of validators to be run with, by filling `signer` section
 #    signer: !insecure
 #      keys:
-#        - !generate
-#          count: 16
-#          seed: 0
+#        - !interop
+#          startIndex: 0
+#          count: 8
+#        - !interop
+#          startIndex: 8
+#          count: 4
 
+# One can specify beacon chain constants
 chainSpec:
   specConstants:
     initialValues:
@@ -225,6 +235,7 @@ chainSpec:
       EPOCHS_PER_HISTORICAL_VECTOR: 64
       EPOCHS_PER_SLASHINGS_VECTOR: 64
 
+  # Additional options affecting caching and BLS calculations can be specified
   specHelpersOptions:
     blsVerify: false
     blsVerifyProofOfPossession: false
