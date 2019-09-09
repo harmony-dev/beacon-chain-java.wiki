@@ -216,6 +216,7 @@ config:
 #          count: 4
 
 # One can specify beacon chain constants
+# Since it's not a flat format, it may be easier to use `--spec-constants` option
 chainSpec:
   specConstants:
     initialValues:
