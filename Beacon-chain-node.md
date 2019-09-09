@@ -156,7 +156,8 @@ Both genesis_time and validator_count can be specified via CLI options.
 Or via YAML config file.
 * `config.validator.contract.keys[0].count` for `validator_count`
 * `config.validator.contract.genesisTime` for `genesis_time`
-See Config parameters section below also.
+
+See Config parameters section below.
 
 ### Start from a specified state
 
