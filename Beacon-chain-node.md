@@ -5,10 +5,24 @@ A tiny command line utility to run beacon chain node.
 ### Prerequisites
 To run a node you need to install Java 8 or later. There are many guidelines in Internet, even the [official one](https://java.com/en/download/help/download_options.xml), from Oracle.
 
-### Build from sources
-Clone the repo and execute build command:
+### LibP2P
+
+Harmony implementation depends on [JVM libp2p](https://github.com/libp2p/jvm-libp2p/tree/feature/cleanup) implementation, which is not in a public repository yet.
+So, one should build it manually and push to a local maven repository, to be able to build the node command.
 ```bash
-git clone --branch v0.2.0 https://github.com/harmony-dev/beacon-chain-java.git
+git clone https://github.com/libp2p/jvm-libp2p --branch feature/cleanup
+cd jvm-libp2p
+gradlew build
+gradlew publishToMavenLocal
+```
+
+### Build from sources
+
+**Note** At the moment of writing, the libp2p-integration code is in [feature/libp2p-integration](https://github.com/harmony-dev/beacon-chain-java/tree/feature/libp2p-integration) branch. Which is to be changed soon to [interop](https://github.com/harmony-dev/beacon-chain-java/tree/interop).
+
+Clone the repo (feature/libp2p-integration branch) and execute build command:
+```bash
+git clone --branch feature/libp2p-integration https://github.com/harmony-dev/beacon-chain-java.git
 cd beacon-chain-java
 ./gradlew clean build -x test
 ```
@@ -25,29 +39,68 @@ cd node-0.2.0/bin
 ## Command line options
 ```
 ./node --help
-Usage: node [-hV] [--genesis-time=time] [--listen=port] [--loglevel=level]
-            [--name=node-name] [--connect=URL[,URL...]]... [--validators=key[,
-            key...]]... config.yml
+Usage: node [-hV] [--force-db-clean] [--db-prefix=db-prefix]
+            [--genesis-time=time] [--initial-state=initial-state]
+            [--listen=port] [--loglevel=level]
+            [--metrics-endpoint=matrics-endpoint] [--name=node-name]
+            [--spec-constants=spec-constants] [--start-mode=start-mode]
+            [--connect=URL[,URL...]]... [--validators=key[,key...]]... config.
+            yml
 Beacon chain node
       config.yml            A path to a file containing node config in YAML format.
                             Use 'default' to run a node with default setup.
       --connect=URL[,URL...]
                             Peers that node is actively connecting to.
-                            URL format: tcp://<host>:<port>
+                            URL format: <multiaddress>:<node id hex>
+                            URL sample: /ip4/10.0.0.128/tcp/40001:
+                              1111111111111111111111111111111111111111111111111111111
+                              1111111111111
+      --db-prefix=db-prefix Specifies db-prefix, used to construct db directory
+      --force-db-clean      When an initial-state is specified, but db is not empty
+                            specifies how to resolve the problem:
+                              force-db-clean=true  - tries to clean db
+                              force-db-clean=false - exits with failure status.
+                            False by default.
       --genesis-time=time   Genesis time in GMT+0 timezone. In either form:
                               '2019-05-24 11:23'
                               '11:23' (current day is taken)
                             Defaults to the beginning of the current hour.
+      --initial-state=initial-state
+                            Path to an initial state file (SSZ format)
       --listen=port         TCP port to listen for inbound connections.
       --loglevel=level      Log verbosity level: all, debug, info, error.
                             info is set by default.
+      --metrics-endpoint=matrics-endpoint
+                            Interface and port, Prometheus collection endpoint will
+                              be served from.
+                            Should have form of interface:port.
+                            Default endpoint is 0.0.0.0:8008.
       --name=node-name      Node identity for logs output
                             Useful when several nodes are running
+      --spec-constants=spec-constants
+                            Path to a spec constants file in yaml format (flat
+                              format)
+      --start-mode=start-mode
+                            Specifies how to deal with the existing or absent
+                              storage. Possible modes:
+                              initial - starts from an empty storage only. If it's
+                              not, --force-db-clean can be specified.
+                              storage - starts from a previously initialized storage
+                              only,
+                                        ignoring contract/initial-state parameters
+                              auto    - starts from an existing storage, if it's non
+                              empty
+                                        initializes from contract/initial-state
+                              parameters otherwise
+                            By default, set to auto, if no initial-state is
+                              specified,
+                                        and to initial, if an initial-state is
+                              specified.
       --validators=key[,key...]
                             Validator registry. Entry is either:
                               private key in a hex format prepended with '0x'
                               an index or a range specifying a keypair(s) in
-                                emulated deposit contract
+                              emulated deposit contract
                             Example: --validators=1,2,5-9,0x1234567[...]ef
   -h, --help                Show this help message and exit.
   -V, --version             Print version information and exit.
