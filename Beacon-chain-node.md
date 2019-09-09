@@ -150,23 +150,35 @@ The default configuration is aligned with the interop [mocked start](https://git
 ### Quick start genesis (validator count and genesis time specified)
 
 Both genesis_time and validator_count can be specified via CLI options.
-* --initial-deposit-count, e.g. --initial-deposit-count=32 (or one can use an alias --validator-count alternatively)
-* --genesis-time, e.g. --genesis-time='2019-09-09 11:20' or --genesis-time='11:20'
+* `--initial-deposit-count`, e.g. `--initial-deposit-count=32` (or one can use an alias `--validator-count` alternatively)
+* `--genesis-time`, e.g. `--genesis-time='2019-09-09 11:20'` or `--genesis-time='11:20'`
 
 Or via YAML config file.
-* config.validator.contract.keys[0].count for validator_count
-* config.validator.contract.genesisTime for genesis_time
+* `config.validator.contract.keys[0].count` for `validator_count`
+* `config.validator.contract.genesisTime` for `genesis_time`
 See Config parameters section below also.
 
 ### Start from a specified state
 
 Node can be configured to start from a specified state file (in SSZ format) with `--initial-state state_file.ssz` option.
+
 Note that one also should specify appropriate beacon chain specification constants to be able to load the file successfully. This can be done with `--spec-constants config.yaml` option. See the section below also.
+
+Example
+```bash
+./node default --initial-state genesis.ssz --spec-constants config.yaml --validators=0-7
+```
+
+Another note: when `--initial-state` is specified, a node starts in INITIAL start-mode, which means it should start from an empty storage. If a node has been already started with the state, then a second attempt can fail, because the node command will find a non-empty storage. One should either manually move or remove DB directory (starting with db-prefix, e.g. `db`). Or specify `--force-db-clean` option which will clean storage (for a given `<dv-prefix,genesis-time,deposit-root>` triple.
 
 ### Specify a common configuration of constants
 
 Use `--spec-constants config.yaml` option to specify a common configuration of constants, e.g. `--spec-constants mainnet.yaml` or `--spec-constants minimal.yaml`.
 Alternatively, the constants configuration can be specified via the node config file, but it's more tedious, because it does not support flat format, as used in common presets.
+
+### Distribution of validators across nodes
+
+To specify some subset of validators to be run on the given node, use `--validators` option, e.g. `--validators=0..7` or `--validators=0,1,2,3,4-7`.
 
 ## Config parameters
 ```yaml
