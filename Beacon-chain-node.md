@@ -38,7 +38,8 @@ cd node-0.2.0/bin
 
 ## Command line options
 ```
-./node --helpUsage: node [-hV] [--force-db-clean] [--db-prefix=db-prefix]
+./node --help
+Usage: node [-hV] [--dump-tuples] [--force-db-clean] [--db-prefix=db-prefix]
             [--genesis-time=time] [--initial-state=initial-state]
             [--listen=port] [--loglevel=level]
             [--metrics-endpoint=matrics-endpoint] [--name=node-name]
@@ -50,11 +51,14 @@ Beacon chain node
                             Use 'default' to run a node with default setup.
       --connect=URL[,URL...]
                             Peers that node is actively connecting to.
-                            URL format: <multiaddress>:<node id hex>
-                            URL sample: /ip4/10.0.0.128/tcp/40001:
-                              1111111111111111111111111111111111111111111111111111111
-                              1111111111111
+                            URL format: <network multiaddress>/p2p/<node id>
+                            URL sample: /ip4/10.0.0.128
+                              /tcp/40001/p2p/16Uiu2HAmCQHi9nZQrWxaxoWVW5Hv5rvoSAkH6rq
+                              SkTi9PnPNZH4r
       --db-prefix=db-prefix Specifies db-prefix, used to construct db directory
+      --dump-tuples         Specifies whether to dump beacon tuples (state and
+                              block).
+                            False by default
       --force-db-clean      When an initial-state is specified, but db is not empty
                             specifies how to resolve the problem:
                               force-db-clean=true  - tries to clean db
@@ -63,6 +67,7 @@ Beacon chain node
       --genesis-time=time   Genesis time in GMT+0 timezone. In either form:
                               '2019-05-24 11:23'
                               '11:23' (current day is taken)
+                              '1568223274' (unix timestamp)
                             Defaults to the beginning of the current hour.
       --initial-state=initial-state
                             Path to an initial state file (SSZ format)
@@ -79,6 +84,7 @@ Beacon chain node
       --spec-constants=spec-constants
                             Path to a spec constants file in yaml format (flat
                               format)
+                            Use 'minimal' shortcut to run with interop constants
       --start-mode=start-mode
                             Specifies how to deal with the existing or absent
                               storage. Possible modes:
@@ -151,7 +157,7 @@ The default configuration is aligned with the interop [mocked start](https://git
 
 Both genesis_time and validator_count can be specified via CLI options.
 * `--initial-deposit-count`, e.g. `--initial-deposit-count=32` (or one can use an alias `--validator-count` alternatively)
-* `--genesis-time`, e.g. `--genesis-time='2019-09-09 11:20'` or `--genesis-time='11:20'`
+* `--genesis-time`, e.g. `--genesis-time=1568223274` or `--genesis-time='2019-09-09 11:20'` or `--genesis-time='11:20'`
 
 Or via YAML config file.
 * `config.validator.contract.keys[0].count` for `validator_count`
@@ -174,14 +180,14 @@ Another note: when `--initial-state` is specified, a node starts in INITIAL star
 
 ### Specify a common configuration of constants
 
-Use `--spec-constants config.yaml` option to specify a common configuration of constants, e.g. `--spec-constants mainnet.yaml` or `--spec-constants minimal.yaml`.
+Use `--spec-constants config.yaml` option to specify a common configuration of constants, e.g. `--spec-constants mainnet.yaml`, use `--spec-constants minimal` as a shortcut to the interop constants.
 Alternatively, the constants configuration can be specified via the node config file, but it's more tedious, because it does not support flat format, as used in common presets.
 
 ### Distribution of validators across nodes
 
 To specify some subset of validators to be run on the given node, use `--validators` option, e.g. `--validators=0..7` or `--validators=0,1,2,3,4-7`. For example,
 ```bash
-./node default --genesis-time='2019-09-09 11:10' --initial-deposit-count=32 --validators=0,1,2,3,4-7
+./node default --spec-constants=minimal --genesis-time=1568223274 --initial-deposit-count=32 --validators=0,1,2,3,4-7
 ```
 
 ## Config parameters
