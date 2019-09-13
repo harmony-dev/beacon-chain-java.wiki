@@ -111,7 +111,7 @@ Beacon chain node
                               an index or a range specifying a keypair(s) in
                               emulated deposit contract
                             Example: --validators=1,2,5-9,0x1234567[...]ef
-      --validators-file=key[,key...]
+      --validators-file=filename
                             Validator registry as yaml file. Entries are pairs of
                               privkey and pubkey
                             Example: --validators-file=keygen_10_validators.yaml
