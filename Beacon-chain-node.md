@@ -12,8 +12,8 @@ So, one should build it manually and push to a local maven repository, to be abl
 ```bash
 git clone https://github.com/libp2p/jvm-libp2p --branch feature/cleanup
 cd jvm-libp2p
-gradlew build
-gradlew publishToMavenLocal
+./gradlew build
+./gradlew publishToMavenLocal
 ```
 
 ### Build from sources
@@ -81,6 +81,7 @@ Beacon chain node
                             Default endpoint is 0.0.0.0:8008.
       --name=node-name      Node identity for logs output
                             Useful when several nodes are running
+      --node-key=key        Private key of p2p node (32 bytes)
       --spec-constants=spec-constants
                             Path to a spec constants file in yaml format (flat
                               format)
@@ -110,6 +111,11 @@ Beacon chain node
                               an index or a range specifying a keypair(s) in
                               emulated deposit contract
                             Example: --validators=1,2,5-9,0x1234567[...]ef
+      --validators-file=key[,key...]
+                            Validator registry as yaml file. Entries are pairs of
+                              privkey and pubkey
+                            Example: --validators-file=keygen_10_validators.yaml
+
   -h, --help                Show this help message and exit.
   -V, --version             Print version information and exit.
 ```
