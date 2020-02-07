@@ -10,6 +10,9 @@
 * [Potential NTP pool attack](https://hackmd.io/bSE1ArzpSfWLw6F-6wyWhQ)
 * [Proposal against correlated time-level attacks](https://hackmd.io/GnJ_Cf4FSZW-BZImH8KF1w)
 
+## Network-level research
+* [Time as a Public Service in Byzantine context](https://hackmd.io/TMHm8ehOQHm8GfQyXCxDQA)
+
 ## Work In Progress
 Probably not worth reading for an occasional reader yet.
 
